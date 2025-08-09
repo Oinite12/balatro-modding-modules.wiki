@@ -146,6 +146,12 @@ The following style properties are analogous to a UIBox config property:
 | `textOrientation` | `vert` | STRING | On "text" elements, if set to "vertical", the text will be drawn sideways. |
 | `lineEmboss` | `line_emboss` | ??? | ??? |
 
+### `align`
+Align takes two types of strings:
+1. Two-character strings, where the first character dictates vertical alignment and is one of "t", "c", or "b", and the second character dictates horizontal alignment and is one of "l", "m", or "r".
+2. Strings of the form `<vert>-<hoz>` where `<vert>` dictates vertical alignment and is one of "top", "center"/"middle", or "bottom", and `<hoz>` dictates horizontal alignment and is one of "left", "middle"/"center", or "right".
+Either one of these formats are valid, however the second is recommended for readability.
+
 ## Style priority
 If the same property is defined for an element via ID styling, class styling, or inline styling, the used value is the one of highest priority, as determined by the following list, from lowest to highest priority:
 1. ID styling
@@ -167,3 +173,90 @@ local stylesheet = {
 JTML elements are not valid values for UIBox definitions. Before using JTML elements in UIBox definitions, the elements need to be converted to UIBox definition tables via the `generate_uibox_definition` function, which should be elevated to a global scope before this point.
 
 `generate_uibox_definition` takes a JTML element table, and a JTML stylesheet table, and returns a table formatted for UIBox definitions.
+
+# Comparison between UIBox definitions and JTML elements/stylesheets
+UIBox definition:
+```lua
+local element =
+{n=G.UIT.ROOT, config = {align = "cm", minw = 1, minh = 0.3,padding = 0.15, r = 0.1, colour = G.C.CLEAR}, nodes={
+    {n=G.UIT.C, config={align = "cm", padding = 0.1, r = 0.1, colour = G.C.RED, outline = 1.5, outline_colour = G.C.WHITE, line_emboss = 1}, nodes={
+        {n=G.UIT.R, config={align = "cm", padding = 0}, nodes={
+            {n=G.UIT.R, config={align = "cm", padding = 0}, nodes={
+                {n=G.UIT.T, config={text = "example1", scale = text_scale*0.8, colour = G.C.UI.TEXT_LIGHT}}
+            }},
+            {n=G.UIT.R, config={align = "cm", padding = 0.1}, nodes={
+                {n=G.UIT.C, config={align = "cm", minh = 0.7, minw = 0.9, padding = 0.1, r = 0.1, hover = true, colour = G.C.ORANGE, button = "function1", shadow = true}, nodes={
+                    {n=G.UIT.T, config={text = "example2", scale = text_scale*0.7, colour = G.C.UI.TEXT_LIGHT}}
+                }},
+                {n=G.UIT.C, config={align = "cm", minh = 0.7, minw = 0.9, padding = 0.1, r = 0.1, hover = true, colour = G.C.ORANGE, button = "function2", shadow = true}, nodes={
+                    {n=G.UIT.T, config={text = "example3", scale = text_scale*0.7, colour = G.C.UI.TEXT_LIGHT}}
+                }}
+            }}
+        }}
+    }}
+}}
+```
+
+JTML element/stylesheet:
+```lua
+local element =
+{"root", class="group_root", {
+	{"column", class="other_actions", {
+		{"row", class="row_styles", {
+			{"row", class="row_styles", {
+				{"text", class="sorthand_text", text="example1"}
+			}},
+			{"row", class="row_styles", style={padding=0.1}, {
+				{"column", class="sorthand_button", onclick="function1", {
+					{"text", class="sorthand_button__text", text="example2"}
+				}},
+				{"column", class="sorthand_button", onclick="function2", {
+					{"text", class="sorthand_button__text", text="example3}
+				}},
+			}}
+		}}
+	}}
+}}
+
+local stylesheet = {
+    [".group_root"] = {
+        align = "center-middle",
+        minimumWidth = 1,
+        minimumHeight = 0.3,
+        padding = 0.15,
+        roundness = 0.1,
+        fillColour = G.C.CLEAR
+    },
+    [".other_actions"] = {
+        align = "center-middle",
+        padding = 0.1,
+        roundness = 0.1,
+        fillColour = G.C.RED,
+        outlineWidth = 1.5,
+        outlineColour = G.C.WHITE,
+        lineEmboss = 1
+    },
+    [".row_styles"] = {
+        align = "center-middle",
+        padding = 0
+    },
+    [".sorthand_text"] = {
+        scale = text_scale*0.8,
+        colour = G.C.UI.TEXT_LIGHT
+    },
+    [".sorthand_button"] = {
+        align = "center-middle",
+        minimumHeight = 0.7,
+        minimumWidth = 0.9,
+        padding = 0.1,
+        roundness = 0.1,
+        hover = true,
+        fillColour = G.C.ORANGE,
+        shadow = true
+    },
+    [".sorthand_button__text"] = {
+        scale = text_scale*0.7,
+        colour = G.C.UI.TEXT_LIGHT
+    }
+}
+```
