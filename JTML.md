@@ -156,9 +156,9 @@ For example, consider the following JTML element and stylesheet:
 ```lua
 local element = {"text", id="example_text", class="normal_text blue_text"}
 local stylesheet = {
-    ["#normal_text"] = {colour = G.C.BLUE},
+    [".normal_text"] = {colour = G.C.BLUE},
     ["#example_text"] = {colour = G.C.RED},
-    ["#blue_text"] = {colour = G.C.GREEN},
+    [".blue_text"] = {colour = G.C.GREEN},
 }
 ```
 `element` will have colour `G.C.GREEN`.
