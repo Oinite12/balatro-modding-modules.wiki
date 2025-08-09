@@ -76,7 +76,7 @@ Macros are file-separated functions that automatically generate frame sequences.
 The directory to add macro files depends on the specified directory in the Cardanim confgiuration table.
 
 ## List of macros
-* [skim](../wiki/Cardanim-macro-%E2%80%90-skim)
+* [skim](../wiki/Cardanim-macros-%E2%80%90-skim)
 
 ## Writing macros
 Macros should be written so that the file itself *returns* the macro function.
