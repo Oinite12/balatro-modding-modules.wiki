@@ -1,5 +1,8 @@
 **Cardanim** is a system that streamlines the definition of frame sequences on cards, and allows automatic generation of frames via macros, while remaining relatively performant.
 
+# Acknowledgements
+The development of this module and documentation would not be possible without initial implementations by [Cryptid](//github.com/SpectralPack/Cryptid), [Potassium](//github.com/SpectralPack/Potassium), and [Ascensio](//github.com/MarioFan597/Ascensio). Additionally, further development of this module is motivated by the encouragement of MarioFan597.
+
 # Configuring Cardanim
 The Cardanim configuration table (`local cardanim_cfg`) contains three fields that can be modified to meet specific needs:
 * `macro_directory` STRING - The directory (relative to the mod folder) containing macro files, which the Cardanim file will automatically load.
@@ -101,7 +104,7 @@ end
 ```
 
 # Motive for development
-Cardanim was initially developed for Ascensio by Oinite after the mod began adding more animated cards, starting with the Joker "Fortunae Risus". Ascensio's old animation system was based on [Potassium](//github.com/SpectralPack/Potassium)'s [implementation](//github.com/SpectralPack/Potassium/blob/426686443b54b47fcdb5e049641c7da7c00086b8/potassium.lua#L231) of card animation for their Hologram retexture, which in turn was based on [Cryptid](//github.com/SpectralPack/Cryptid)'s [implementation](//github.com/SpectralPack/Cryptid/blob/c91b7392bb08ecedecf208144f36ca2f0284d1bf/lib/overrides.lua#L382) of card animation for Jimball and Glowing Deck:
+Cardanim was initially developed for Ascensio by Oinite after the mod began adding more animated cards, starting with the Joker "Fortunae Risus". Ascensio's old animation system was based on Potassium's [implementation](//github.com/SpectralPack/Potassium/blob/426686443b54b47fcdb5e049641c7da7c00086b8/potassium.lua#L231) of card animation for their Hologram retexture, which in turn was based on Cryptid's [implementation](//github.com/SpectralPack/Cryptid/blob/c91b7392bb08ecedecf208144f36ca2f0284d1bf/lib/overrides.lua#L382) of card animation for Jimball and Glowing Deck:
 ```lua
 -- animate hologram sprite
 -- code adapted from Cryptid's jimball
