@@ -1,4 +1,4 @@
-**JTML** (Jimbo's Tabular Markup Lingo) is an alternate syntax for UIBox definitions that aims to reduce the semantic ambiguity and improve the readibility of code associated with UI.
+**JTML** (Jimbo's Tabular Markup Lingo) is an alternate syntax for UIBox definitions that aims to reduce the semantic ambiguity and improve the readibility of code associated with UI. This file should be loaded *before* JTML elements are defined.
 
 # Acknowledgements
 The development of this module and documentation would not be possible without the findings presented in [Steamodded's UI Guide](//github.com/Steamodded/smods/wiki/UI-Guide), from which most of the following information regarding UIBox analogs is obtained. I recommned reading the guide for more information on UI development.

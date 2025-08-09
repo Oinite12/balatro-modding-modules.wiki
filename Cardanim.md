@@ -1,4 +1,4 @@
-**Cardanim** is a system that streamlines the definition of frame sequences on cards, and allows automatic generation of frames via macros, while remaining relatively performant.
+**Cardanim** is a system that streamlines the definition of frame sequences on cards, and allows automatic generation of frames via macros, while remaining relatively performant. This file should be loaded *after* Jokers/Centers are registered.
 
 # Acknowledgements
 The development of this module and documentation would not be possible without initial implementations by [Cryptid](//github.com/SpectralPack/Cryptid), [Potassium](//github.com/SpectralPack/Potassium), and [Ascensio](//github.com/MarioFan597/Ascensio). Additionally, further development of this module is motivated by the encouragement of MarioFan597.
