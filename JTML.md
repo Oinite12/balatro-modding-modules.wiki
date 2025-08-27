@@ -42,7 +42,7 @@ Attributes are additional properties of the JTML element that configure data han
 | `text` | `text` | STRING | The string to display on "text" elements. |
 | `object` | `object` | Game object | The object to render on "object" elements. |
 | `tooltip` | `tooltip` | TABLE | The tooltip to display when the node is hovered over. Of the form `{title = <STRING>, text = <TABLE>}` where `text` contains strings.
-| `detailedTooltip` | `detailed_tooltip` | TABLE | Similar to `tooltip`.
+| `detailedtooltip` | `detailed_tooltip` | TABLE | Similar to `tooltip`.
 | `instancetype` | `instance_type` | STRING | The rendering layer that the node is drawn on.
 | `reftable` | `ref_table` | TABLE | Used in conjunction with `refvalue`.
 | `refvalue` | `ref_value` | STRING | A key on `reftable` whose value is passed to UI nodes or functions.
